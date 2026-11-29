@@ -7,7 +7,7 @@
 
 [Explore PrivyDNS on GitHub](https://github.com/PrivyDNS)
 
-![PrivyDNS — Resolve with confidence. Cyan signal paths pass through a glass network instrument on midnight navy.](https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/social-preview.png)
+![PrivyDNS — Resolve with confidence. Relevant technology logos accompany the repository-informed card.](https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/social-preview.png)
 
 Smart DNS resolution for the modern web. PrivyDNS develops Python tooling for
 encrypted DNS queries, with a focus on clear interfaces and dependable behavior.
