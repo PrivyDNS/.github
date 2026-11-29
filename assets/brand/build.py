@@ -9,6 +9,7 @@ from pathlib import Path
 import subprocess
 import tempfile
 from xml.sax.saxutils import escape
+from xml.etree import ElementTree
 
 from fontTools.pens.svgPathPen import SVGPathPen
 from fontTools.pens.transformPen import TransformPen
@@ -57,56 +58,42 @@ def identity(x, y, size=36):
     return image("avatar.png", x, y, size, size) + text(TOKENS["name"], x + size + 14, y + size * .7, 22, weight=600)
 
 
+def technology_marks(x, y, gap, size=24):
+    body = ""
+    for index, technology in enumerate(TOKENS["technologies"]):
+        icon = ElementTree.parse(ROOT / "icons" / (technology["slug"] + ".svg")).getroot()
+        paths = "".join(ElementTree.tostring(child, encoding="unicode") for child in icon if child.tag.endswith("}path"))
+        left = x + index * gap
+        body += f'<g transform="translate({left} {y}) scale({size / 24})" fill="{C["primary"]}">{paths}</g>'
+        body += text(technology["name"], left + size + 9, y + size * .72, 12, C["muted"], 500)
+    return body
+
+
 def preview():
-    body = rect(0, 0, 1200, 630, C["background"])
-    direction = TOKENS["direction"]
-    if direction == "signal":
-        body += image("source/hero.png", 545, 60, 645, 510)
-        body += identity(56, 44, 52)
-        body += text("ENCRYPTED NAME RESOLUTION", 56, 164, 12, C["primary"], 600)
-        for i, value in enumerate(TOKENS["headline"]):
-            body += text(value, 56, 252 + i * 68, 60, weight=550, max_width=520)
-        body += text(TOKENS["descriptor"], 58, 380, 19, C["muted"], 400, 485)
-        body += line(56, 461, 510, 461)
-        for i, label in enumerate(["QUERY", "PROTECT", "RESOLVE"]):
-            x = 58 + i * 156
-            body += text("0" + str(i + 1), x, 498, 12, C["primary"])
-            body += text(label, x, 526, 13, C["foreground"])
-        body += text("PRIVYDNS / PYTHON TOOLING", 56, 594, 11, C["muted"])
-    elif direction == "practice":
-        body += rect(0, 0, 14, 630, C["primary"])
-        body += identity(56, 42, 42)
-        body += text("A DAILY PRACTICE", 57, 147, 12, C["primary"], 600)
-        for i, value in enumerate(TOKENS["headline"]):
-            body += text(value, 54, 231 + i * 65, 57, weight=600, max_width=650)
-        body += text(TOKENS["descriptor"], 58, 361, 18, C["muted"], 400, 590)
-        body += image("source/hero.png", 655, 113, 500, 310)
-        body += line(56, 431, 1144, 431)
-        for i, label in enumerate(["TRY AN APPROACH", "COMPARE SOLUTIONS", "COME BACK TOMORROW"]):
-            x = 56 + i * 365
-            body += rect(x, 462, 32, 32, C["primary"] if i != 2 else C["accent"], 16)
-            body += text(str(i + 1), x + 12, 484, 16, "#FFFFFF", 600)
-            body += text(label, x + 44, 484, 12, weight=600, max_width=305)
-        body += text("STUDY PLANS  /  ALGORITHM SOLUTIONS  /  TERMINAL PRACTICE", 56, 577, 12, C["muted"], 500)
-    elif direction == "assembly":
-        for x in range(0, 1201, 40):
-            body += line(x, 0, x, 630, C["rule"])
-        for y in range(0, 631, 40):
-            body += line(0, y, 1200, y, C["rule"])
-        body += image("source/hero.png", 560, 52, 640, 514)
-        body += rect(32, 30, 526, 550, C["background"])
-        body += identity(56, 47, 46)
-        body += text("THE BUILDER'S WORKBENCH", 56, 159, 12, C["primary"], 600)
-        for i, value in enumerate(TOKENS["headline"]):
-            body += text(value, 53, 251 + i * 69, 58, weight=550, max_width=510)
-        body += text(TOKENS["descriptor"], 57, 380, 18, C["muted"], 400, 490)
-        body += line(56, 444, 518, 444, C["primary"])
-        for i, label in enumerate(["CHOOSE A CHALLENGE", "BUILD IT YOUR WAY", "UNDERSTAND THE PARTS"]):
-            body += text("0" + str(i + 1), 57, 475 + i * 31, 12, C["primary"])
-            body += text(label, 90, 475 + i * 31, 12, C["foreground"])
-        body += text("YOUBUILDIT.DEV / REAL APPLICATIONS", 56, 604, 11, C["primary"])
-    else:
-        raise ValueError(f"Unknown direction: {direction}")
+    colors = TOKENS["colors"]
+    logo = base64.b64encode((ROOT / "avatar.png").read_bytes()).decode()
+    body = f'<rect width="1200" height="630" fill="{colors["background"]}"/>'
+    body += '<path d="M620 64v502" stroke="#FFFFFF" stroke-opacity=".12"/>'
+    body += f'<image x="58" y="48" width="64" height="64" href="data:image/png;base64,{logo}"/>'
+    body += text(TOKENS["name"], 140, 90, 30, colors["foreground"], 600)
+    body += text("ENCRYPTED DNS / PYTHON", 64, 182, 12, colors["muted"], 500)
+    for index, value in enumerate(TOKENS["headline"]):
+        body += text(value, 60, 280 + index * 72, 60, colors["foreground"], 600)
+    body += text(TOKENS["descriptor"], 64, 416, 21, colors["muted"], 400)
+    body += '<path d="M64 504h490" stroke="#FFFFFF" stroke-opacity=".14"/>'
+    body += technology_marks(64, 545, 160)
+    body += text("A QUERY, RESOLVED", 674, 99, 12, "#B8B5CD", 500)
+    body += '<rect x="674" y="242" width="120" height="114" rx="12" fill="#211E3D" stroke="#504C6C"/>'
+    body += text("Python", 695, 291, 22, colors["foreground"], 500)
+    body += text("query", 695, 321, 15, "#B8B5CD", 400)
+    body += '<path d="M794 299h56M850 299V167h66M850 299h66M850 299v132h66" fill="none" stroke="#6EF4E5" stroke-width="2"/>'
+    for y, protocol, label in [(118, "DoH", "HTTPS"), (250, "DoT", "TLS"), (382, "mTLS", "MUTUAL TLS")]:
+        body += f'<rect x="916" y="{y}" width="184" height="98" rx="12" fill="#211E3D" stroke="#7755E8"/>'
+        body += text(protocol, 942, y + 42, 27, colors["foreground"], 600)
+        body += text(label, 942, y + 72, 12, colors["muted"], 500)
+        body += f'<circle cx="850" cy="{y + 49}" r="4" fill="#6EF4E5"/>'
+    body += text("Choose the transport for each query.", 674, 549, 16, "#B8B5CD", 400)
+    body += text("github.com/PrivyDNS", 674, 578, 14, colors["muted"], 500)
     return body
 
 

@@ -4,7 +4,7 @@
 
 ## Idea and repository evidence
 
-**Precision network instrument.** The existing public profile describes encrypted DNS tooling for Python. Ordered signal routes and a protected optical core express resolution, transport boundaries, and operational clarity. Midnight navy and restrained cyan distinguish it from both learning organizations.
+The encrypted query path. The Python resolver supports DoH, DoT, and configured mutual TLS. The social card presents these choices as a conceptual transport diagram; it does not imply that a query uses all transports at once.
 
 Reviewed on 2026-11-29: [PrivyDNS public profile](https://github.com/PrivyDNS). The implementation remains private; this kit makes no public-release or security-certification claim.
 
@@ -22,12 +22,12 @@ Keep the existing organization avatar unchanged, including its proportions and c
 
 | Role | Hex |
 | :--- | :--- |
-| background | `#0B1423` |
-| foreground | `#F0F6FC` |
-| muted | `#A9BECC` |
-| rule | `#203449` |
+| background | `#17152F` |
+| foreground | `#FFFFFF` |
+| muted | `#6EF4E5` |
+| rule | `#7755E8` |
 | primary | `#6EF4E5` |
-| surface | `#132438` |
+| surface | `#211E3D` |
 
 Use foreground for main copy, muted for supporting copy, and primary for small highlights. Rules and surfaces separate areas; they are not text colors. The unchanged avatar and illustration may contain additional legacy or material colors. The palette is a layout system, not a requirement to recolor the logo.
 
@@ -43,7 +43,7 @@ Use calm technical language. Describe behavior precisely; avoid absolute privacy
 
 ## Visual direction
 
-Use precision network instrument imagery. Keep one central idea, generous space, and fine detail that supports the subject. Avoid a shared template across the three organizations, pixel-art islands, generic AI gradients, stock dashboards, and unreadable fake interface text. Artwork is an original generated brand illustration; it is not a screenshot, architecture specification, or a measured product behavior.
+The encrypted query path. The Python resolver supports DoH, DoT, and configured mutual TLS. The social card presents these choices as a conceptual transport diagram; it does not imply that a query uses all transports at once. Keep the original logo and a clear typography hierarchy. The generated artwork retained in the overview is supplementary; the social preview is an authored SVG composition, not a product screenshot.
 
 ## Assets and provenance
 
@@ -72,3 +72,9 @@ python3 scripts/check.py
 Install `rsvg-convert` from librsvg for exports. Rendering uses the retained font and local sources; generation is not needed to rebuild. Keep the pinned fontTools version and compare exports with `--check` before publishing. The standard-library validator checks integrity and links; it does not replace the render check.
 
 The organization profile references the PNG through an absolute raw GitHub URL so it resolves from the organization landing page. Committing a PNG does not set GitHub's repository-level social-preview metadata: upload `social-preview.png` in the repository's Settings → General → Social preview when that separate sharing image is needed. GitHub may cache previously rendered images.
+
+The social preview includes a compact technology-logo strip drawn from the
+repository stack in `tokens.json`. Keep the original icon sources and licenses;
+the marks identify tooling and do not imply an endorsement.
+
+The social card uses a precise, outlined SVG layout: a query and encrypted-transport diagram. The overview embeds this same card.
