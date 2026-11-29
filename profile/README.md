@@ -1,5 +1,5 @@
 <h1 align="left">
-  <img src="../assets/brand/avatar.png" alt="" width="40" height="40" align="absmiddle">
+  <img src="https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/avatar.png" alt="" width="40" height="40" align="absmiddle">
   PrivyDNS
 </h1>
 
@@ -7,7 +7,7 @@
 
 [Explore PrivyDNS on GitHub](https://github.com/PrivyDNS)
 
-![PrivyDNS — Resolve with confidence. A cyan and violet pixel-art network observatory, with Python, pytest, and Docker logos.](../assets/brand/social-preview.png)
+![PrivyDNS — Resolve with confidence. Cyan signal paths pass through a glass network instrument on midnight navy.](https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/social-preview.png)
 
 Smart DNS resolution for the modern web. PrivyDNS develops Python tooling for
 encrypted DNS queries, with a focus on clear interfaces and dependable behavior.
