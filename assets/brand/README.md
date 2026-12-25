@@ -10,7 +10,7 @@ Reviewed on 2026-11-29: [PrivyDNS public profile](https://github.com/PrivyDNS). 
 
 ## Identity
 
-Keep the existing organization avatar unchanged, including its proportions and colors. The avatar is the identity mark; the illustration is a supporting visual, not a replacement logo. Leave at least one quarter of the avatar width as clear space. The profile uses a 40 px avatar; use 48 px or larger for standalone applications when possible. Do not redraw the logo from the generated illustration.
+Keep the existing organization avatar unchanged, including its proportions and colors. The avatar is the identity mark and stays the only mark on the organization profile and social previews; a repository README may also show the simplified shield logo, drawn from the avatar's shield, beside its name. The illustration is a supporting visual, not a replacement logo. Leave at least one quarter of the avatar width as clear space. The profile uses a 40 px avatar; use 48 px or larger for standalone applications when possible. Do not redraw the logo from the generated illustration.
 
 **Promise:** Resolve with confidence.
 
