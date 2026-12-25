@@ -27,7 +27,7 @@ The export step requires `rsvg-convert` from librsvg. Edit the tokens and run
 `.venv/bin/python assets/brand/build.py` to rebuild previews, overviews, and checksums.
 The validator uses only Python's standard library.
 
-CI and the native check verify asset integrity and local links. Before publication,
+The native Bellows check verifies asset integrity and local links. Before publication,
 run the render check above, then verify the outgoing commit in isolation:
 
 ```sh
