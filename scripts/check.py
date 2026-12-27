@@ -14,12 +14,20 @@ for name, digest in manifest.items():
     path = brand / name
     if hashlib.sha256(path.read_bytes()).hexdigest() != digest:
         raise SystemExit(f"Asset checksum differs: {name}")
-for name, dimensions in [("social-preview", (1200, 630)), ("brand-overview", (1600, 1120))]:
+pngs = {
+    "avatar": (512, 512),
+    "social-preview": (1200, 630),
+    "profile-banner": (2400, 1260),
+    "transports": (2400, 560),
+    "brand-overview": (1600, 1120),
+}
+for name, dimensions in pngs.items():
     png = (brand / (name + ".png")).read_bytes()
     if png[:8] != b"\x89PNG\r\n\x1a\n" or struct.unpack(">II", png[16:24]) != dimensions:
         raise SystemExit(f"Incorrect dimensions for {name}: expected {dimensions}")
-    if name == "social-preview" and len(png) >= 1_000_000:
-        raise SystemExit("Social preview exceeds the 1 MB sharing budget.")
+    if len(png) >= 1_000_000:
+        raise SystemExit(f"{name} exceeds the 1 MB image budget.")
+for name in ("avatar", "social-preview", "transports", "brand-overview"):
     svg = ElementTree.parse(brand / (name + ".svg"))
     title = svg.find("{http://www.w3.org/2000/svg}title")
     if title is None or not title.text:
@@ -38,4 +46,4 @@ for path in ROOT.rglob("*.md"):
                 raise SystemExit(f"Missing local link in {path.relative_to(ROOT)}: {link}")
     if any(line.rstrip() != line for line in content.splitlines()):
         raise SystemExit(f"Trailing whitespace in {path.relative_to(ROOT)}")
-print(f"Validated {len(manifest)} assets, preview and overview dimensions, sharing size, SVG titles, outlined type, and local links.")
+print(f"Validated {len(manifest)} assets, image dimensions and sizes, SVG titles, outlined type, and local links.")

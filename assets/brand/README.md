@@ -1,80 +1,69 @@
-# PrivyDNS brand kit
+# PrivyDNS brand guide
 
-![PrivyDNS nine-panel brand system](brand-overview.png)
+![PrivyDNS brand overview](brand-overview.png)
 
-## Idea and repository evidence
+## Idea
 
-The encrypted query path. The Python resolver supports DoH, DoT, and configured mutual TLS. The social card presents these choices as a conceptual transport diagram; it does not imply that a query uses all transports at once.
+A DNS lookup should travel like a sealed letter. The brand draws that: a dark
+envelope, closed with a wax seal that carries the PrivyDNS shield. The three
+encrypted transports, DoH, DoT, and mTLS, are the stamps.
 
-Reviewed on 2026-11-29: [PrivyDNS public profile](https://github.com/PrivyDNS). The implementation remains private; this kit makes no public-release or security-certification claim.
+- **Promise:** Every lookup, sealed.
+- **Description:** Encrypted DNS lookups for Python.
 
-## Identity
+## The mark
 
-Keep the existing organization avatar unchanged, including its proportions and colors. The avatar is the identity mark and stays the only mark on the organization profile and social previews; a repository README may also show the simplified shield logo, drawn from the avatar's shield, beside its name. The illustration is a supporting visual, not a replacement logo. Leave at least one quarter of the avatar width as clear space. The profile uses a 40 px avatar; use 48 px or larger for standalone applications when possible. Do not redraw the logo from the generated illustration.
+The mark is the shield pressed into violet wax, on mint. Use `avatar.png` or
+`avatar.svg`.
 
-**Promise:** Resolve with confidence.
+- Keep the mint background. GitHub shows the avatar on both white and black pages.
+- Leave clear space of at least one eighth of the avatar's width around it.
+- Don't recolor the wax, straighten its edge, or use the shield without it.
 
-**Core idea:** A clear signal. A protected path.
+## Colors
 
-**Audience:** For developers who depend on resolution.
+| Name | Hex | Used for |
+| :--- | :--- | :--- |
+| Mint | `#6EF4E5` | Backgrounds |
+| Night | `#17152F` | Text on mint and white, and the envelope |
+| Violet | `#5B36D6` | The wax, and one stamp |
+| Lilac | `#C3B2FF` | The shield on the wax |
+| White | `#FFFFFF` | Text on violet and night, and stamp paper |
 
-## Color
+Mint leads. Keep violet for the seal and one other element at most, so the seal
+stays the first thing people see. Don't set white text on mint, because it is too
+faint to read. The other shades in `tokens.json` only add depth to the wax and
+the envelope.
 
-| Role | Hex |
-| :--- | :--- |
-| background | `#17152F` |
-| foreground | `#FFFFFF` |
-| muted | `#6EF4E5` |
-| rule | `#7755E8` |
-| primary | `#6EF4E5` |
-| surface | `#211E3D` |
+## Lettering
 
-Use foreground for main copy, muted for supporting copy, and primary for small highlights. Rules and surfaces separate areas; they are not text colors. The unchanged avatar and illustration may contain additional legacy or material colors. The palette is a layout system, not a requirement to recolor the logo.
+- **Young Serif** for headlines, the name, and stamp names.
+- **Geist** for everything else.
 
-## Typography and layout
-
-Geist is the primary face. Use weight 550–600 for headings, 400–500 for supporting copy, and short uppercase labels for navigation or detail. Font source and its SIL Open Font License are retained in [fonts/](fonts/). Exports outline all lettering, so viewers need no installed fonts.
-
-The preview is 1200 × 630, with a minimum 32 px copy safety margin. The overview is 1600 × 1120 with a 3 × 3 grid. Keep the organization name readable at thumbnail sizes and repeat the core palette across all applications. Use the SVG for resizing and the PNG for GitHub and sharing.
+All lettering in the images is drawn as outlines, so nobody needs the fonts
+installed. Both fonts use the SIL Open Font License:
+[Young Serif](fonts/YoungSerif-OFL.txt), [Geist](fonts/OFL.txt).
 
 ## Voice
 
-Use calm technical language. Describe behavior precisely; avoid absolute privacy guarantees, speed claims, and unsupported availability promises.
+Use plain, exact words, and say what the library does. PrivyDNS encrypts a lookup
+on its way to the DNS server. That server still sees the name, so don't promise
+anonymity or complete privacy. Don't claim speed or uptime either.
 
-## Visual direction
+## Files
 
-The encrypted query path. The Python resolver supports DoH, DoT, and configured mutual TLS. The social card presents these choices as a conceptual transport diagram; it does not imply that a query uses all transports at once. Keep the original logo and a clear typography hierarchy. The generated artwork retained in the overview is supplementary; the social preview is an authored SVG composition, not a product screenshot.
+| File | Use |
+| :--- | :--- |
+| `avatar.png`, `avatar.svg` | The organization's picture |
+| `social-preview.png`, `social-preview.svg` | Link previews |
+| `profile-banner.png` | The top of the organization profile, at twice the size |
+| `transports.png`, `transports.svg` | The stamps on the organization profile |
+| `brand-overview.png`, `brand-overview.svg` | This guide |
+| `tokens.json` | Colors and wording |
+| `build.py`, `artwork.py`, `lettering.py` | The scripts that draw the images |
 
-## Assets and provenance
+The `source/` and `icons/` folders hold artwork from the previous design. Current
+images don't use them. The technology icons keep their
+[license notice](icons/LICENSE.md).
 
-- [Social preview](social-preview.png) and [outlined SVG](social-preview.svg).
-- [Brand overview](brand-overview.png) and [outlined SVG](brand-overview.svg).
-- [Existing avatar](avatar.png), preserved byte-for-byte from the previous kit.
-- [Original generated artwork](source/hero.png), produced with the built-in image generation tool on 2026-11-29; [exact prompt](source/prompt.txt) retained for future art direction.
-- [Tokens](tokens.json) hold the exact palette, copy, principles, and layout direction. [Build source](build.py) defines compositions.
-- [Font license](fonts/OFL.txt) and [third-party technology icon notice](icons/LICENSE.md) are retained. Technology SVGs are supporting assets rather than the main preview composition.
-- [Checksums](checksums.json) cover distributed images, artwork, prompt, tokens, fonts, and supporting icons.
-
-Existing organization marks remain the property of their owners. Font and third-party icon licenses are retained; this kit does not grant rights to third-party marks.
-
-## Rebuild and verify
-
-From the repository root:
-
-```sh
-python3 -m venv .venv
-.venv/bin/pip install -r assets/brand/requirements.txt
-.venv/bin/python assets/brand/build.py
-.venv/bin/python assets/brand/build.py --check
-python3 scripts/check.py
-```
-
-Install `rsvg-convert` from librsvg for exports. Rendering uses the retained font and local sources; generation is not needed to rebuild. Keep the pinned fontTools version and compare exports with `--check` before publishing. The standard-library validator checks integrity and links; it does not replace the render check.
-
-The organization profile references the PNG through an absolute raw GitHub URL so it resolves from the organization landing page. Committing a PNG does not set GitHub's repository-level social-preview metadata: upload `social-preview.png` in the repository's Settings → General → Social preview when that separate sharing image is needed. GitHub may cache previously rendered images.
-
-The social preview includes a compact technology-logo strip drawn from the
-repository stack in `tokens.json`. Keep the original icon sources and licenses;
-the marks identify tooling and do not imply an endorsement.
-
-The social card uses a precise, outlined SVG layout: a query and encrypted-transport diagram. The overview embeds this same card.
+To change or check the images, see the [repository README](../../README.md).

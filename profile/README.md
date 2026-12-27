@@ -1,26 +1,31 @@
-<h1 align="left">
-  <img src="https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/avatar.png" alt="" width="40" height="40" align="absmiddle">
-  PrivyDNS
-</h1>
+![PrivyDNS. Every lookup, sealed. Encrypted DNS lookups for Python. An envelope closed with a wax seal that carries a shield.](https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/profile-banner.png)
 
-**Resolve with confidence.**
+PrivyDNS looks up DNS names from Python over an encrypted connection, so the name you ask for doesn't cross the network as plain text.
 
-[Explore PrivyDNS on GitHub](https://github.com/PrivyDNS)
+```python
+import asyncio
+from privydns import DNSResolver
 
-![PrivyDNS — Resolve with confidence. Relevant technology logos accompany the repository-informed card.](https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/social-preview.png)
+async def main():
+    resolver = DNSResolver()
+    answer = await resolver.query("example.com", protocol="doh")
+    print(answer)
 
-Smart DNS resolution for the modern web. PrivyDNS develops Python tooling for
-encrypted DNS queries, with a focus on clear interfaces and dependable behavior.
+asyncio.run(main())
+```
 
-## What we focus on
+## Three ways to send a lookup
 
-- **Encrypted connections.** Keep DNS transport security part of the application design.
-- **Python interfaces.** Make DNS resolution approachable for Python developers.
-- **Predictable behavior.** Treat failures and operational visibility as part of the API.
+![Three stamps. DoH: sent over HTTPS. DoT: sent over TLS. mTLS: TLS, with your certificate.](https://raw.githubusercontent.com/PrivyDNS/.github/main/assets/brand/transports.png)
 
-## Project availability
+Pick one for each lookup with `protocol`: `"doh"` uses HTTPS, `"dot"` uses TLS, and `"mtls"` uses TLS with your own certificate.
 
-The implementation repository is currently private. This profile is the public
-home for the organization; it does not imply a public package release.
+## What it handles for you
 
-[Follow the organization for public updates →](https://github.com/PrivyDNS)
+- Answers stay in a cache, so asking again soon doesn't need the network.
+- A failed lookup is tried again, then raises `DNSQueryError`.
+- Lookups run with `asyncio`, and each one is logged.
+
+## Availability
+
+The code is private for now, and there is no package on PyPI yet. Follow the organization to hear when that changes.
